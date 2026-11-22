@@ -42,6 +42,10 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  #home > figure img,
+  #works article img {
+    transform: none !important;
+  }
 }
 
 body {
@@ -100,22 +104,30 @@ ul {
   border: 0;
 }
 
-#home figcaption,
-#profile > article > figure figcaption {
+/* Skip link */
+.skip-link {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Header */
 body > header {
-  position: fixed;
+  position: relative;
   inset: 0 0 auto 0;
   z-index: 50;
   padding: 1.25rem max(1.5rem, calc((100% - var(--max)) / 2));
@@ -129,14 +141,7 @@ body > header {
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
 }
 
-header h1 {
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-}
-
-header h1 > a {
+header .logo {
   position: relative;
   z-index: 60;
   display: inline-block;
@@ -147,12 +152,12 @@ header h1 > a {
   color: var(--color-ink);
 }
 
-header h1 > a span {
+header .logo span {
   color: var(--color-accent);
 }
 
-header h1 > a:hover span,
-header h1 > a:focus-visible span {
+header .logo:hover span,
+header .logo:focus-visible span {
   color: #b91c1c;
 }
 
@@ -215,7 +220,7 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
     min-height: 0;
   }
 
-  header h1 > a {
+  header .logo {
     font-size: 2.125rem;
   }
 
@@ -250,7 +255,7 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
 
 @media (max-width: 767px) {
   #site-nav {
-    position: fixed;
+    position: absolute;
     top: 0;
     right: 0;
     bottom: auto;
@@ -314,11 +319,11 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
 }
 
 @media (min-width: 768px) {
-  header h1 > a {
+  header .logo {
     font-size: 2.375rem;
   }
 
-  header h1 > a img {
+  header .logo img {
     display: block;
     height: 2.5rem;
     width: auto;
@@ -329,7 +334,7 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
   }
 
   #site-nav {
-    position: fixed;
+    position: absolute;
     top: 0;
     right: max(1.5rem, calc((100% - var(--max)) / 2));
     left: auto;
@@ -392,7 +397,7 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
 
 /* Hero */
 #home {
-  padding: calc(var(--header-h) + 2rem) 1.5rem 5rem;
+  padding: 2rem 1.5rem 5rem;
   overflow: hidden;
   max-width: var(--max);
   margin: 0 auto;
@@ -488,7 +493,6 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
 
 main > section:not(#home) {
   padding: 6rem 1.5rem;
-  scroll-margin-top: var(--header-h);
 }
 
 main > section:not(#home) > * {
@@ -572,7 +576,7 @@ main > section:not(#home) > header > h2 > span:first-of-type {
   display: inline-block;
 }
 
-main > section:not(#home) > header > h2 > span:first-of-type > span:first-child {
+main > section:not(#home) > header > h2 > span:first-of-type::first-letter {
   color: var(--color-accent);
 }
 
@@ -1003,7 +1007,7 @@ main > section:not(#home) > header > h2 > span[aria-hidden="true"]::after {
 #contact form textarea {
   width: 100%;
   padding: 1rem 1rem;
-  border: 2px solid var(--color-border);
+  border: 2px solid #64748b;
   border-radius: 0.875rem;
   background: var(--color-bg);
   font-family: inherit;
@@ -1017,33 +1021,37 @@ main > section:not(#home) > header > h2 > span[aria-hidden="true"]::after {
 #contact form textarea:focus-visible {
   outline: 2px solid var(--color-ink-soft);
   outline-offset: 2px;
-  border-color: var(--color-border);
+  border-color: #64748b;
   box-shadow: none;
 }
 
 #contact form input:required:user-invalid,
-#contact form textarea:required:user-invalid {
+#contact form textarea:required:user-invalid,
+#contact form input[aria-invalid="true"],
+#contact form textarea[aria-invalid="true"] {
   border-color: #b91c1c;
   background: #fef2f2;
   box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.35);
 }
 
 #contact form input:required:focus-visible:user-invalid,
-#contact form textarea:required:focus-visible:user-invalid {
+#contact form textarea:required:focus-visible:user-invalid,
+#contact form input[aria-invalid="true"]:focus-visible,
+#contact form textarea[aria-invalid="true"]:focus-visible {
   outline: 2px solid var(--color-ink-soft);
   outline-offset: 2px;
   border-color: #b91c1c;
   box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.35);
 }
 
-#contact form input:required:user-valid,
-#contact form textarea:required:user-valid {
+#contact form input:required:user-valid:not([aria-invalid="true"]),
+#contact form textarea:required:user-valid:not([aria-invalid="true"]) {
   border-color: #15803d;
   box-shadow: 0 0 0 1px rgba(22, 101, 52, 0.25);
 }
 
-#contact form input:required:focus-visible:user-valid,
-#contact form textarea:required:focus-visible:user-valid {
+#contact form input:required:focus-visible:user-valid:not([aria-invalid="true"]),
+#contact form textarea:required:focus-visible:user-valid:not([aria-invalid="true"]) {
   outline: 2px solid var(--color-ink-soft);
   outline-offset: 2px;
   border-color: #15803d;
@@ -1051,13 +1059,26 @@ main > section:not(#home) > header > h2 > span[aria-hidden="true"]::after {
 }
 
 #contact form > div:has(input:user-invalid) label,
-#contact form > div:has(textarea:user-invalid) label {
+#contact form > div:has(textarea:user-invalid) label,
+#contact form > div:has([aria-invalid="true"]) label {
   color: #991b1b;
 }
 
 #contact form > div:has(input:user-invalid) label span,
-#contact form > div:has(textarea:user-invalid) label span {
+#contact form > div:has(textarea:user-invalid) label span,
+#contact form > div:has([aria-invalid="true"]) label span {
   color: #b91c1c;
+}
+
+#contact form .field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+#contact form .field-error:empty {
+  display: none;
 }
 
 #contact form textarea {

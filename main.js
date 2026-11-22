@@ -75,3 +75,75 @@
     }
   });
 })();
+
+(function () {
+  var form = document.querySelector("#contact form");
+  if (!form) return;
+
+  var fields = [
+    {
+      el: document.getElementById("contact-name"),
+      messages: { valueMissing: "お名前を入力してください。" },
+    },
+    {
+      el: document.getElementById("contact-email"),
+      messages: {
+        valueMissing: "メールアドレスを入力してください。",
+        typeMismatch: "メールアドレスの形式で入力してください（例：name@example.com）。",
+      },
+    },
+    {
+      el: document.getElementById("contact-message"),
+      messages: { valueMissing: "メッセージを入力してください。" },
+    },
+  ].filter(function (f) {
+    return f.el;
+  });
+
+  // JS が動く環境ではブラウザ標準のエラー吹き出しの代わりに独自表示を使う
+  form.setAttribute("novalidate", "");
+
+  function errorEl(field) {
+    return document.getElementById(field.el.id + "-error");
+  }
+
+  function validate(field) {
+    var v = field.el.validity;
+    var msg = "";
+    if (v.valueMissing || (field.el.required && field.el.value.trim() === "")) {
+      msg = field.messages.valueMissing;
+    } else if (v.typeMismatch) {
+      msg = field.messages.typeMismatch;
+    }
+    var out = errorEl(field);
+    if (out) out.textContent = msg;
+    if (msg) {
+      field.el.setAttribute("aria-invalid", "true");
+    } else {
+      field.el.removeAttribute("aria-invalid");
+    }
+    return !msg;
+  }
+
+  fields.forEach(function (field) {
+    field.el.addEventListener("blur", function () {
+      if (field.el.value !== "" || field.el.hasAttribute("aria-invalid")) {
+        validate(field);
+      }
+    });
+    field.el.addEventListener("input", function () {
+      if (field.el.hasAttribute("aria-invalid")) validate(field);
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    var firstInvalid = null;
+    fields.forEach(function (field) {
+      if (!validate(field) && !firstInvalid) firstInvalid = field.el;
+    });
+    if (firstInvalid) {
+      e.preventDefault();
+      firstInvalid.focus();
+    }
+  });
+})();
