@@ -1,0 +1,607 @@
+/* PICKPHAT — 料金ページ（styles.css の後に読み込む） */
+
+/* ---------- セクション背景 ---------- */
+#price-intro,
+#production,
+#maintenance {
+  background: var(--color-surface);
+}
+
+#inspection,
+#renewal {
+  background: var(--color-muted);
+}
+
+#ai-site,
+#price-contact {
+  background: var(--color-bg);
+}
+
+#price-intro {
+  padding-top: 5rem;
+}
+
+/* ---------- 見出し（h1 を h2 と同じ見た目に） ---------- */
+#price-intro > header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+#price-intro > header > h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+#price-intro > header > h1 > span:first-of-type::first-letter {
+  color: var(--color-accent);
+}
+
+#price-intro > header > h1 > span[aria-hidden="true"],
+main > section:not(#home) > header > h2 > span[aria-hidden="true"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#price-intro > header > h1 > span[aria-hidden="true"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+#price-intro > header > h1 > span[aria-hidden="true"]::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+main > section:not(#home) > header > h2 {
+  gap: 1rem;
+}
+
+.heading-ja {
+  font-size: clamp(0.9375rem, 2vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- 導入 ---------- */
+#price-intro .intro {
+  max-width: var(--max-narrow);
+  text-align: center;
+}
+
+#price-intro .intro > p {
+  margin: 0 0 1rem;
+  color: var(--color-ink-soft);
+  line-height: 1.85;
+}
+
+#price-intro .intro-lead {
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-weight: 700;
+  color: var(--color-ink) !important;
+}
+
+#price-intro .intro-lead strong {
+  font-weight: 900;
+  background: linear-gradient(transparent 62%, var(--color-accent-soft) 62%);
+}
+
+.intro-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0 !important;
+}
+
+.intro-points li {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.page-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.page-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.875rem;
+  background: #fff;
+  font-weight: 800;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.2s ease;
+}
+
+.page-toc a::after {
+  content: "↓";
+  color: var(--color-accent);
+}
+
+.page-toc a:hover,
+.page-toc a:focus-visible {
+  color: var(--color-accent);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+.page-toc a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- リード・注記 ---------- */
+.section-lead {
+  margin: -2rem 0 3rem;
+  text-align: center;
+  font-size: 1.0625rem;
+  color: var(--color-ink-soft);
+}
+
+.section-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- プランカード ---------- */
+.plans {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .plans-2,
+  .plans-3,
+  .plans-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .plans-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -0.9rem;
+  left: 1.5rem;
+  margin: 0;
+  padding: 0.25rem 0.875rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.plan h3,
+.plan h4,
+.feature h3 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-ink);
+}
+
+/* 価格表示 */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.price-num {
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.price-yen {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.price-unit {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.price-unit-pre {
+  margin-right: 0.25rem;
+}
+
+.price-tax {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+.price-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.price-net {
+  display: block;
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.plan dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+  padding: 1rem 0;
+  border-top: 2px dashed var(--color-border);
+  border-bottom: 2px dashed var(--color-border);
+}
+
+.plan dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.plan dt {
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  flex-shrink: 0;
+}
+
+.plan dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+}
+
+.plan ul,
+.feature-bundle ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.plan ul li,
+.feature-bundle ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.plan ul li::before,
+.feature-bundle ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.45em;
+  width: 0.5rem;
+  height: 0.85rem;
+  border-right: 3px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+.plan-note {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- 単独の囲み ---------- */
+.feature {
+  margin-top: 3rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-form);
+}
+
+.feature > p:not(.price):not(.price-net) {
+  margin: 1rem 0 0;
+  color: var(--color-ink-soft);
+  line-height: 1.8;
+}
+
+.feature-bundle {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-muted);
+}
+
+.feature-bundle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14rem;
+  height: 14rem;
+  background: var(--color-accent-soft);
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.5;
+  transform: translate(30%, -40%);
+  pointer-events: none;
+}
+
+.feature-bundle > * {
+  position: relative;
+}
+
+.feature-bundle strong {
+  font-weight: 900;
+  color: var(--color-ink);
+}
+
+/* ---------- グループ見出し ---------- */
+.group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 4rem 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 6px solid var(--color-accent);
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 900;
+}
+
+.section-lead + .group-heading {
+  margin-top: 0;
+}
+
+.group-heading span {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+.group-lead {
+  margin: 0 0 2rem;
+  color: var(--color-ink-soft);
+}
+
+/* サブスク条件 */
+.terms {
+  margin-top: 2rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-muted);
+}
+
+.terms h5 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.terms p {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+}
+
+.terms p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 表 ---------- */
+.table-wrap {
+  margin-top: 3rem;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+}
+
+.table-wrap thead th:first-child {
+  border-top-left-radius: calc(var(--radius-lg) - 2px);
+}
+
+.table-wrap thead th:last-child {
+  border-top-right-radius: calc(var(--radius-lg) - 2px);
+}
+
+.table-wrap caption {
+  margin-bottom: 1rem;
+  text-align: left;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+}
+
+.table-wrap caption::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.3em;
+  margin-right: 0.75rem;
+  vertical-align: -0.25em;
+  background: var(--color-accent);
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-wrap tbody tr:last-child th,
+.table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-wrap thead th {
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.table-wrap tbody th {
+  font-weight: 800;
+  width: 62%;
+}
+
+.table-wrap tbody td {
+  font-weight: 900;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+.table-desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+.table-wrap tbody tr:nth-child(even) {
+  background: var(--color-muted);
+}
+
+@media (max-width: 599px) {
+  .table-wrap tbody td {
+    white-space: normal;
+  }
+}
+
+/* ---------- 問い合わせ導線 ---------- */
+#price-contact {
+  text-align: center;
+}
+
+#price-contact > * {
+  max-width: var(--max-contact);
+}
+
+#price-contact h2 {
+  margin: 0 auto 1rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+}
+
+#price-contact p {
+  margin: 0 auto 2rem;
+  color: var(--color-ink-soft);
+}
+
+#price-contact .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 0.875rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 800;
+  transition: background 0.2s ease;
+}
+
+#price-contact .cta svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  transition: transform 0.2s ease;
+}
+
+#price-contact .cta:hover,
+#price-contact .cta:focus-visible {
+  background: var(--color-accent);
+}
+
+#price-contact .cta:hover svg,
+#price-contact .cta:focus-visible svg {
+  transform: translateX(5px);
+}
+
+#price-contact .cta:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* 現在ページのナビ */
+#site-nav a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+#site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.table-wrap tbody tr:last-child th {
+  border-bottom-left-radius: calc(var(--radius-lg) - 2px);
+}
+
+.table-wrap tbody tr:last-child td {
+  border-bottom-right-radius: calc(var(--radius-lg) - 2px);
+}
