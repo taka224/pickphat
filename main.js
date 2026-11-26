@@ -3,7 +3,7 @@
   var nav = document.getElementById("site-nav");
   if (!btn || !nav) return;
 
-  var mq = window.matchMedia("(min-width: 768px)");
+  var mq = window.matchMedia("(min-width: 1024px)");
 
   function setOpen(open) {
     btn.setAttribute("aria-expanded", open ? "true" : "false");

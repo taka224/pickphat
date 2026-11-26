@@ -22,13 +22,13 @@
 }
 
 /* ---------- 見出し（h1 を h2 と同じ見た目に） ---------- */
-#price-intro > header {
+#price-intro > hgroup {
   text-align: center;
   margin-bottom: 3rem;
   position: relative;
 }
 
-#price-intro > header > h1 {
+#price-intro > hgroup > h1 {
   position: relative;
   z-index: 1;
   margin: 0;
@@ -43,18 +43,18 @@
   color: var(--color-ink);
 }
 
-#price-intro > header > h1 > span:first-of-type::first-letter {
+#price-intro > hgroup > h1 > span:first-of-type::first-letter {
   color: var(--color-accent);
 }
 
-#price-intro > header > h1 > span[aria-hidden="true"],
-main > section:not(#home) > header > h2 > span[aria-hidden="true"] {
+#price-intro > hgroup > h1 > span[aria-hidden="true"],
+main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-#price-intro > header > h1 > span[aria-hidden="true"]::before {
+#price-intro > hgroup > h1 > span[aria-hidden="true"]::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -62,7 +62,7 @@ main > section:not(#home) > header > h2 > span[aria-hidden="true"] {
   background: var(--color-accent);
 }
 
-#price-intro > header > h1 > span[aria-hidden="true"]::after {
+#price-intro > hgroup > h1 > span[aria-hidden="true"]::after {
   content: "";
   width: 32px;
   height: 2px;
@@ -70,17 +70,6 @@ main > section:not(#home) > header > h2 > span[aria-hidden="true"] {
   background: var(--color-accent);
 }
 
-main > section:not(#home) > header > h2 {
-  gap: 1rem;
-}
-
-.heading-ja {
-  font-size: clamp(0.9375rem, 2vw, 1.125rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: none;
-  color: var(--color-ink-soft);
-}
 
 /* ---------- 導入 ---------- */
 #price-intro .intro {
@@ -103,24 +92,6 @@ main > section:not(#home) > header > h2 {
 #price-intro .intro-lead strong {
   font-weight: 900;
   background: linear-gradient(transparent 62%, var(--color-accent-soft) 62%);
-}
-
-.intro-points {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 2rem 0 !important;
-}
-
-.intro-points li {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-muted);
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #334155;
 }
 
 .page-toc ul {
@@ -272,14 +243,6 @@ main > section:not(#home) > header > h2 {
   font-weight: 900;
 }
 
-.price-net {
-  display: block;
-  margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-ink-soft);
-}
-
 .plan dl {
   display: grid;
   gap: 0.5rem;
@@ -356,7 +319,7 @@ main > section:not(#home) > header > h2 {
   box-shadow: var(--shadow-form);
 }
 
-.feature > p:not(.price):not(.price-net) {
+.feature > p:not(.price) {
   margin: 1rem 0 0;
   color: var(--color-ink-soft);
   line-height: 1.8;
@@ -605,3 +568,458 @@ main > section:not(#home) > header > h2 {
 .table-wrap tbody tr:last-child td {
   border-bottom-right-radius: calc(var(--radius-lg) - 2px);
 }
+
+/* ===== v2: 状況別・比較表・流れ ===== */
+#website {
+  background: var(--color-muted);
+}
+
+#support,
+#flow {
+  background: var(--color-surface);
+}
+
+/* 状況別の入口 */
+.chooser {
+  max-width: var(--max-narrow);
+  margin-top: 3rem;
+}
+
+.chooser h2 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+  font-weight: 900;
+}
+
+.chooser ul {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .chooser ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.chooser a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chooser a:hover,
+.chooser a:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+.chooser a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.choice-q {
+  flex: 1;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.choice-a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.choice-a strong {
+  color: var(--color-accent);
+  font-weight: 900;
+}
+
+.choice-a span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+.chooser svg {
+  flex-shrink: 0;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  fill: none;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+
+.chooser a:hover svg,
+.chooser a:focus-visible svg {
+  transform: translateX(8px);
+  stroke: var(--color-accent);
+}
+
+.example {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.example strong {
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+/* 比較表 */
+.cmp-wrap {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.cmp-wrap:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.cmp {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cmp caption {
+  margin-bottom: 1rem;
+  text-align: left;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+}
+
+.cmp caption::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.3em;
+  margin-right: 0.75rem;
+  vertical-align: -0.25em;
+  background: var(--color-accent);
+}
+
+.cmp th,
+.cmp td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cmp tbody tr:last-child th,
+.cmp tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cmp thead th {
+  font-size: 1.125rem;
+  font-weight: 900;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.cmp thead td {
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.cmp tbody th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #334155;
+  background: var(--color-muted);
+}
+
+.cmp tbody tr:last-child th {
+  border-bottom-left-radius: calc(var(--radius-lg) - 2px);
+}
+
+.cmp td {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.cmp-price {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.cmp-badge {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.35rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.mark-yes {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.85rem;
+  margin-right: 0.5rem;
+  border-right: 3px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
+  transform: rotate(45deg) translateY(-2px);
+}
+
+/* 契約について */
+.terms h3 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+.terms dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.terms dt {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.terms dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+}
+
+.terms dd p {
+  margin: 0;
+}
+
+.terms dd p + p {
+  margin-top: 0.25rem;
+}
+
+#support .feature {
+  margin-top: 0;
+}
+
+/* 流れ */
+.flow {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .flow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.flow li {
+  padding: 1.5rem;
+  background: var(--color-muted);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.flow h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+.flow-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.flow p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+}
+
+@media (max-width: 479px) {
+  .chooser a {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .choice-q {
+    flex-basis: 100%;
+  }
+
+  .choice-a {
+    flex: 1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+    text-align: left;
+  }
+}
+
+/* 月額プラン（1プラン） */
+.monthly {
+  position: relative;
+  max-width: var(--max-narrow);
+  margin: 0 auto;
+}
+
+.monthly .plan-badge {
+  top: -0.9rem;
+}
+
+.monthly-meta {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 2px dashed var(--color-border);
+  border-bottom: 2px dashed var(--color-border);
+}
+
+.monthly-meta > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.monthly-meta dt {
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+.monthly-meta dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.monthly h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.monthly ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .monthly ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.monthly ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  color: #334155;
+}
+
+.monthly ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.3em;
+  width: 0.5rem;
+  height: 0.85rem;
+  border-right: 3px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+
+@media (max-width: 599px) {
+  .monthly-meta > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+.feature.monthly > p.plan-badge:not(.price) {
+  margin: 0;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .chooser {
+    max-width: var(--max);
+  }
+
+  .chooser ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.feature.monthly > p.monthly-init:not(.price) {
+  display: inline-block;
+  margin: 0.75rem 0 0;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* プラン名が長いので、質問の下に答えを置く */
+.chooser a {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.choice-q {
+  flex-basis: 100%;
+}
+
+.choice-a {
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  text-align: left;
+}
+
+/* 月額プランが2枚並ぶときの間隔 */
+.feature.monthly + .feature.monthly { margin-top: 3rem; }
+
+/* あなたに合うプラン：価格を読みやすく */
+.choice-a span {
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+

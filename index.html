@@ -38,18 +38,19 @@
       </button>
     </header>
 
-    <nav id="site-nav" aria-label="サイト内ナビゲーション" hidden>
+    <nav id="site-nav" hidden>
       <ul>
-        <li><a href="#service">SERVICE</a></li>
-        <li><a href="price.html">PRICE</a></li>
-        <li><a href="#works">WORKS</a></li>
-        <li><a href="#profile">PROFILE</a></li>
-        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#service">サービス</a></li>
+        <li><a href="price/">料金</a></li>
+        <li><a href="accessibility/">アクセシビリティ</a></li>
+        <li><a href="#works">制作実績</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
       </ul>
     </nav>
 
     <main id="main">
-      <section id="home" aria-labelledby="hero-heading">
+      <section id="home">
         <h1 id="hero-heading">
           <span>一人でも多くへ。</span>
           <span>届くを、カタチに。</span>
@@ -59,14 +60,15 @@
         </figure>
       </section>
 
-      <section id="service" aria-labelledby="service-heading">
-        <header>
+      <section id="service">
+        <hgroup>
           <p aria-hidden="true">SERVICE</p>
-          <h2 id="service-heading" lang="en">
-            <span>Service</span>
+          <h2 id="service-heading">
+            <span lang="en">Service</span>
+            <span class="heading-ja">サービス</span>
             <span aria-hidden="true"></span>
           </h2>
-        </header>
+        </hgroup>
 
         <ul>
           <li>
@@ -82,7 +84,7 @@
               </div>
               <h3>ウェブサイト制作</h3>
               <p>
-                ビジュアルと使いやすさを両立し、スマホやPCなどの主要な端末で一貫した見え方と導線を設計します。お客様の魅力が伝わり、訪問者が迷わず次の行動へ進めるサイトを共に作り上げます。
+                すべてオリジナルデザインで、スマホやPCなどの主要な端末で一貫した見え方と導線を設計します。初期費用0円の月額制で、サーバーやドメインの管理まで含めてお任せいただけます。
               </p>
             </article>
           </li>
@@ -97,9 +99,9 @@
                   </svg>
                 </div>
               </div>
-              <h3>WordPress構築</h3>
+              <h3>更新できる仕組み</h3>
               <p>
-                お客様ご自身での更新を前提に、テーマに縛られないオリジナルデザインをWordPressへ実装します。日々の発信や実績の追加が円滑に続くよう、運用を見据えた情報設計で支えます。
+                お知らせや実績をご自身で更新したい部分には、microCMSを組み込みます。決めた欄に入力するだけなので、更新してもデザインやアクセシビリティが崩れません。
               </p>
             </article>
           </li>
@@ -114,7 +116,7 @@
               </div>
               <h3>リニューアル制作</h3>
               <p>
-                既存サイトの課題と情報の散らばりを整理し、検索エンジンが読み取りやすいHTMLと情報構造へ組み替えます。ブランドに沿った新顔として、公開後も伸ばせる土台へ生まれ変わらせます。
+                WordPressやHTML、AI・Wix・STUDIOなどで作った今のサイトを、誰でも使えるサイトに作り直します。今の文章や写真を活かし、URLも引き継ぎます。
               </p>
             </article>
           </li>
@@ -132,7 +134,7 @@
               </div>
               <h3>サーバー＆保守</h3>
               <p>
-                サーバー契約やドメイン名取得の代行から、稼働監視や更新の伴走まで、止まらない公開を支える体制を整えます。WordPressの更新や軽微な不具合への初期対応などにも対応します。
+                サーバーとドメインの管理、バックアップ、月1回の修正まで、公開後もまとめてお任せいただけます。お客様ごとに専用のサーバー契約を用意します。
               </p>
             </article>
           </li>
@@ -168,21 +170,57 @@
               </div>
               <h3>アクセシビリティ対応</h3>
               <p>
-                JIS規格などの基準に配慮した、適切なセマンティックマークアップを行います。見た目の美しさだけでなく、どんな環境からでも快適に情報へアクセスできる高品質なサイトを構築します。
+                すべての制作で、JIS X 8341-3を含む最新の基準、WCAG 2.2 レベルAAに沿って作ります。障害当事者である私が、公開前と修正のたびに全ページを実際に操作して確かめます。
               </p>
             </article>
           </li>
         </ul>
       </section>
 
-      <section id="works" aria-labelledby="works-heading">
-        <header>
-          <p aria-hidden="true">WORKS</p>
-          <h2 id="works-heading" lang="en">
-            <span>Works</span>
+      <section id="about-a11y" class="teaser">
+        <hgroup>
+          <p aria-hidden="true">ACCESSIBILITY</p>
+          <h2 id="about-a11y-heading">
+            <span lang="en">Accessibility</span>
+            <span class="heading-ja">アクセシビリティ</span>
             <span aria-hidden="true"></span>
           </h2>
-        </header>
+        </hgroup>
+        <div class="teaser-body">
+          <p class="teaser-lead">どのサイトも、<strong>障害のある私が、全ページを自分でさわって確かめ</strong>ています。</p>
+          <p>ガイドライン（<span lang="en">WCAG 2.2</span> レベルAA）を満たすだけでなく、「誰が、何のために使うのか」を考えて作ります。</p>
+          <p class="teaser-link"><a href="accessibility/">アクセシビリティについて詳しく<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="9 18 15 12 9 6" /><path d="M15 12H3" /></svg></a></p>
+        </div>
+      </section>
+
+      <section id="about-price" class="teaser">
+        <hgroup>
+          <p aria-hidden="true">PRICE</p>
+          <h2 id="about-price-heading">
+            <span lang="en">Price</span>
+            <span class="heading-ja">料金</span>
+            <span aria-hidden="true"></span>
+          </h2>
+        </hgroup>
+        <div class="teaser-body">
+          <p class="teaser-lead">初期費用0円の月額制。デザインはすべてオリジナルです。</p>
+          <dl class="teaser-prices">
+            <div><dt>まるごとおまかせプラン</dt><dd>月額 16,500円（税込）</dd></div>
+            <div><dt>リニューアルプラン</dt><dd>月額 18,700円（税込）</dd></div>
+          </dl>
+          <p class="teaser-link"><a href="price/">料金プランを見る<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="9 18 15 12 9 6" /><path d="M15 12H3" /></svg></a></p>
+        </div>
+      </section>
+
+      <section id="works">
+        <hgroup>
+          <p aria-hidden="true">WORKS</p>
+          <h2 id="works-heading">
+            <span lang="en">Works</span>
+            <span class="heading-ja">制作実績</span>
+            <span aria-hidden="true"></span>
+          </h2>
+        </hgroup>
 
         <ul>
           <li>
@@ -268,14 +306,15 @@
         </ul>
       </section>
 
-      <section id="profile" aria-labelledby="profile-heading">
-        <header>
+      <section id="profile">
+        <hgroup>
           <p aria-hidden="true">PROFILE</p>
-          <h2 id="profile-heading" lang="en">
-            <span>Profile</span>
+          <h2 id="profile-heading">
+            <span lang="en">Profile</span>
+            <span class="heading-ja">プロフィール</span>
             <span aria-hidden="true"></span>
           </h2>
-        </header>
+        </hgroup>
 
         <article>
           <figure>
@@ -288,7 +327,7 @@
             <p>
               1984年、東京都出身。国士舘大学21世紀アジア学部卒業。<br>
 学生時代はNPO法人国際ボランティア学生協会（IVUSA）に所属し、中国・韓国での国際貢献活動やスマトラ島沖地震の被災地ボランティアなど、国内外の支援現場に従事しました。
-現在はフリーランスのウェブ制作者として活動。アクセシビリティ検査技術者（レベル4）の専門知識と障害当事者としての視点を掛け合わせ、「誰もが等しく情報にアクセスできる環境づくり」に取り組んでいます。
+現在はフリーランスのウェブ制作者として活動。アクセシビリティ検査技術者（レベル4）の専門知識と障害当事者としての視点を掛け合わせて、サイトを作っています。
             </p>
             <ul aria-label="SNSリンク">
               <li>
@@ -296,7 +335,7 @@
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                     <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
-                  <span class="visually-hidden">X(旧Twitter)、新しいウィンドウで開く</span>
+                  <span class="visually-hidden">X、新しいウィンドウで開く</span>
                 </a>
               </li>
               <li>
@@ -312,14 +351,15 @@
         </article>
       </section>
 
-      <section id="contact" aria-labelledby="contact-heading">
-        <header>
+      <section id="contact">
+        <hgroup>
           <p aria-hidden="true">CONTACT</p>
-          <h2 id="contact-heading" lang="en">
-            <span>Contact</span>
+          <h2 id="contact-heading">
+            <span lang="en">Contact</span>
+            <span class="heading-ja">お問い合わせ</span>
             <span aria-hidden="true"></span>
           </h2>
-        </header>
+        </hgroup>
         <p>
           ウェブサイト制作やアクセシビリティ対応について、お気軽にご相談ください。<br />
           迅速にご返答させていただきます。
