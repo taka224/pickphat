@@ -16,9 +16,9 @@
   --font-sans: "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --header-h: 5rem;
-  --max: 80rem;
-  --max-narrow: 64rem;
-  --max-contact: 48rem;
+  --max: 90rem;
+  --max-narrow: 72rem;
+  --max-contact: 54rem;
 }
 
 *,
