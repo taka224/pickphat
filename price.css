@@ -89,6 +89,14 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
   color: var(--color-ink) !important;
 }
 
+/* 一文（全角51字）を1行に収める。収まらない狭い画面では折り返す */
+@media (min-width: 62rem) {
+  #price-intro .intro-lead.is-oneline {
+    font-size: clamp(1.125rem, calc((100vw - 3rem) / 52), 1.375rem);
+    white-space: nowrap;
+  }
+}
+
 #price-intro .intro-lead strong {
   font-weight: 900;
   background: linear-gradient(transparent 62%, var(--color-accent-soft) 62%);
