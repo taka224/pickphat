@@ -1503,3 +1503,9 @@ body > footer > p:last-child .footer-privacy {
   font-size: 0.875rem;
   color: var(--color-ink-soft);
 }
+
+.footer-privacy,
+.form-privacy a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
