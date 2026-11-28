@@ -1477,3 +1477,10 @@ body > footer > p:last-child {
     letter-spacing: 0.08em;
   }
 }
+
+/* PCだけで改行する */
+@media (max-width: 1023px) {
+  br.pc-only {
+    display: none;
+  }
+}
