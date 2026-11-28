@@ -363,7 +363,7 @@ header button[aria-controls="site-nav"][aria-expanded="true"] span[aria-hidden="
   #site-nav ul {
     display: flex;
     align-items: center;
-    gap: clamp(1.5rem, 2.5vw, 3rem);
+    gap: clamp(1rem, 3.5vw - 1rem, 3rem);
   }
 
   #site-nav a {
