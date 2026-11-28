@@ -1031,3 +1031,8 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
   color: var(--color-ink);
 }
 
+
+/* 松竹梅のプランカードの前後の間隔 */
+#website > .plans {
+  margin: 3rem 0;
+}
