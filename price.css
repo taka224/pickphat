@@ -490,7 +490,7 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
   grid-column: 1;
   grid-row: 2;
   margin-top: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-ink-soft);
 }
