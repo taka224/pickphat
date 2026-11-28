@@ -1512,3 +1512,9 @@ body > footer > p:last-child .footer-privacy {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.footer-mail:hover,
+.footer-privacy:hover,
+.form-privacy a:hover {
+  text-decoration: none;
+}
