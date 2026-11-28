@@ -1484,3 +1484,22 @@ body > footer > p:last-child {
     display: none;
   }
 }
+
+/* プライバシーポリシーへのリンク */
+.footer-privacy {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+
+body > footer > p:last-child .footer-privacy {
+  display: block;
+}
+
+.form-privacy {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
