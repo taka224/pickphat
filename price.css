@@ -1033,8 +1033,7 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
 
 /* 松竹梅のプランカードの前後の間隔 */
 #website > .plans {
-  max-width: var(--max-narrow);
-  margin: 3rem auto;
+  margin: 3rem 0;
 }
 
 /* 注記とリニューアルプランのバッジが重ならないように */
