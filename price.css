@@ -161,7 +161,6 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
 
 @media (min-width: 768px) {
   .plans-2,
-  .plans-3,
   .plans-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1035,4 +1034,9 @@ main > section:not(#home) > hgroup > h2 > span[aria-hidden="true"] {
 /* 松竹梅のプランカードの前後の間隔 */
 #website > .plans {
   margin: 3rem 0;
+}
+
+/* 注記とリニューアルプランのバッジが重ならないように */
+#renewal {
+  margin-top: 3rem;
 }
